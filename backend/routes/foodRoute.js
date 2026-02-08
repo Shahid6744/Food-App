@@ -1,0 +1,11 @@
+const express=require('express')
+const router=express.Router()
+const upload=require('../middleware/uploads')
+const verifytoken=require('../middleware/auth')
+const {addfoods,getfood,editfood,updatefood,deletefood}=require('../controllers/food')
+router.post('/addfood',verifytoken,upload.single('img'),addfoods)
+router.get('/getfood',getfood)
+router.get('/editfood/:id',editfood)
+router.put('/updatefood/:id',verifytoken,upload.single('img'),updatefood)
+router.delete('/deletefood/:id',deletefood)
+module.exports=router

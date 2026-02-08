@@ -1,0 +1,20 @@
+const express=require('express')
+const cors=require('cors')
+const connectiondb = require('./config/db')
+const userRoute=require('./routes/userRoute')
+const foodRoute=require('./routes/foodRoute')
+const orderRoute=require('./routes/orderRoute')
+require('dotenv').config()
+const app=express()
+app.use('/uploads',express.static('uploads'))
+app.use(express.json())
+connectiondb()
+app.use(cors({
+    origin:'*'
+}))
+app.use('/user',userRoute)
+app.use('/food',foodRoute)
+app.use('/orders',orderRoute)
+app.listen(4500,()=>{
+ console.log('food server is connected')
+})
