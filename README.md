@@ -49,5 +49,5 @@ cd backend
 nodemon server.js
 
 # Frontend
-cd ../frontend
+cd ../food-project
 npm run dev
